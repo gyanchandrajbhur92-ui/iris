@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRIS AI — Pricing</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="tier-badge">👁️ IRIS AI</span>
+        <button onclick="closeAuth()" class="close-btn">✕</button>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">Login</button>
+        <button class="auth-tab" id="tab-signup" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+      <div id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Email" class="auth-input" />
+        <input type="password" id="loginPassword" placeholder="Password" class="auth-input" />
+        <button onclick="handleLogin()" class="btn-primary w-full">Login</button>
+      </div>
+      <div id="signupForm" class="hidden">
+        <input type="text" id="signupName" placeholder="Full Name" class="auth-input" />
+        <input type="email" id="signupEmail" placeholder="Email" class="auth-input" />
+        <input type="password" id="signupPassword" placeholder="Password (min 6 chars)" class="auth-input" />
+        <button onclick="handleSignup()" class="btn-primary w-full">Create Account</button>
+      </div>
+      <p id="authError" class="auth-error hidden"></p>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div id="successModal" class="modal-overlay hidden">
+    <div class="modal-box text-center">
+      <div class="success-icon">✓</div>
+      <h2 class="success-title">Payment Successful!</h2>
+      <p id="successMsg" class="success-msg"></p>
+      <button onclick="closeSuccess()" class="btn-primary w-full mt-4">Continue</button>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-logo">👁️ IRIS AI</div>
+    <div class="nav-right">
+      <div id="userInfo" class="hidden">
+        <span id="userName" class="user-name"></span>
+        <span id="userPlan" class="plan-badge"></span>
+        <button onclick="handleLogout()" class="btn-outline">Logout</button>
+      </div>
+      <button id="loginBtn" onclick="openAuth()" class="btn-outline">Login</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <p class="hero-sub">NEURAL PRICING MATRIX</p>
+    <h1 class="hero-title">Choose Your <span class="green">Intelligence Tier</span></h1>
+    <p class="hero-desc">From local workstation to full OS autonomy — pick the tier that matches your ambition.</p>
+    <div class="currency-toggle">
+      <button class="curr-btn active" onclick="setCurrency('INR', this)">₹ INR</button>
+      <button class="curr-btn" onclick="setCurrency('USD', this)">$ USD</button>
+    </div>
+  </section>
+
+  <!-- Pricing Cards -->
+  <section class="pricing-section">
+    <div class="pricing-grid">
+
+      <!-- Free -->
+      <div class="card" id="card-free">
+        <div class="card-top">
+          <span class="tier-badge tier-1">● TIER 1</span>
+          <div class="plan-name-row"><h2 class="plan-name">IRIS Free</h2></div>
+          <p class="plan-tagline green">The Ultimate Local Workstation</p>
+          <div class="plan-price" id="price-free">₹0<span>/month</span></div>
+          <p class="plan-desc">The sticky, highly-capable local OS. It manages files, memory, codebase, and local data.</p>
+        </div>
+        <div class="divider"></div>
+        <div class="features">
+          <div class="feature-group">
+            <div class="feature-group-title">○ System & File Management</div>
+            <div class="feature-item"><span class="f-name">App & Process Control</span><span class="f-desc">Instantly open or force-close any installed desktop application.</span></div>
+            <div class="feature-item"><span class="f-name">Deep File Operations</span><span class="f-desc">Create, read, write, move, and manage files across your OS.</span></div>
+            <div class="feature-item"><span class="f-name">Smart Drop Zones</span><span class="f-desc">Visually sort and physically move files into categorized folders.</span></div>
+          </div>
+          <div class="feature-group">
+            <div class="feature-group-title">○ Vector Search & Knowledge <span class="badge-free">REALLY FREE</span></div>
+            <div class="feature-item"><span class="f-name">Semantic Folder Indexing</span><span class="f-desc">Memorize projects into a local Vector DB for semantic search.</span></div>
+            <div class="feature-item"><span class="f-name">Omni-Search</span><span class="f-desc">Ultra-fast, deep file search across your entire nested system.</span></div>
+          </div>
+          <div class="feature-group">
+            <div class="feature-group-title">○ Developer & Terminal Tools <span class="badge-free">REALLY FREE</span></div>
+            <div class="feature-item"><span class="f-name">Protocol Execution</span><span class="f-desc">Run shell commands, open projects, and activate Coding Mode.</span></div>
+            <div class="feature-item"><span class="f-name">Direct Disk Writing</span><span class="f-desc">Autonomously write and save code directly to your file system.</span></div>
+          </div>
+          <div class="feature-group">
+            <div class="feature-group-title">○ Desktop UI & Vision</div>
+            <div class="feature-item"><span class="f-name">Window Teleportation</span><span class="f-desc">Move, resize, and stack physical application windows via voice.</span></div>
+            <div class="feature-item"><span class="f-name">Ghost Typing</span><span class="f-desc">Simulate keyboard shortcuts, mouse clicks, and scroll events.</span></div>
+          </div>
+          <div class="feature-group">
+            <div class="feature-group-title">○ Web, Media & Comms</div>
+            <div class="feature-item"><span class="f-name">Market & Web Pulse</span><span class="f-desc">Real-time stock charts, live weather, and interactive maps.</span></div>
+            <div class="feature-item"><span class="f-name">Instant WhatsApp</span><span class="f-desc">Draft and send WhatsApp messages or files instantly.</span></div>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <button class="btn-outline-green w-full" onclick="handlePlan('free')">Download Free Engine</button>
+        </div>
+      </div>
+
+      <!-- Pro -->
+      <div class="card card-pro" id="card-pro">
+        <div class="card-top">
+          <span class="tier-badge tier-2">★ TIER 2</span>
+          <div class="plan-name-row">
+            <h2 class="plan-name">IRIS Pro</h2>
+            <div class="plan-price" id="price-pro">₹499<span>/mo</span></div>
+          </div>
+          <p class="plan-tagline green">The Deep Ecosystem & Action Agents</p>
+          <p class="plan-desc">For users who want IRIS to physically control mobile devices, deploy real internet infrastructure, and act autonomously.</p>
+        </div>
+        <div class="divider"></div>
+        <div class="features">
+          <div class="feature-group">
+            <div class="feature-group-title pro-title">✦ Mobile Link (Hardware Bridge)</div>
+            <div class="feature-item"><span class="f-name">Android Hardware Control</span><span class="f-desc">Toggle Wi-Fi, Bluetooth, Flashlight, and read battery telemetry.</span></div>
+            <div class="feature-item"><span class="f-name">Device File Sync</span><span class="f-desc">Push and pull files instantly between your PC and mobile device.</span></div>
+            <div class="feature-item"><span class="f-name">Notification Intercept</span><span class="f-desc">Read incoming messages and alerts directly from your phone.</span></div>
+          </div>
+          <div class="feature-group">
+            <div class="feature-group-title pro-title">✦ Autonomous Research & RAG</div>
+            <div class="feature-item"><span class="f-name">Deep Web Crawler</span><span class="f-desc">Autonomous agents that research, synthesize, and sync to Notion.</span></div>
+            <div class="feature-item"><span class="f-name">Codebase Oracle</span><span class="f-desc">Ingest massive local repositories and perform deep RAG queries.</span></div>
+          </div>
+          <div class="feature-group">
+            <div class="feature-group-title pro-title">✦ Premium Dev & Networks</div>
+            <div class="feature-item"><span class="f-name">Live Web Forge</span><span class="f-desc">Generate fully animated React/GSAP websites in real-time.</span></div>
+            <div class="feature-item"><span class="f-name">Network Wormholes</span><span class="f-desc">Expose local server ports to the public internet instantly.</span></div>
+            <div class="feature-item"><span class="f-name">Macro Engine</span><span class="f-desc">Trigger complex, named automation routines via voice.</span></div>
+          </div>
+          <div class="feature-group">
+            <div class="feature-group-title pro-title">✦ Advanced AI Gen & Actions</div>
+            <div class="feature-item"><span class="f-name">Autonomous Dispatch</span><span class="f-desc">Actually send emails and schedule delayed WhatsApp messages.</span></div>
+            <div class="feature-item"><span class="f-name">HuggingFace Gen</span><span class="f-desc">Generate high-quality cinematic or realistic images natively.</span></div>
+          </div>
+          <div class="feature-group">
+            <div class="feature-group-title pro-title">✦ Pro Security & OS Features</div>
+            <div class="feature-item"><span class="f-name">Biometric Encryption</span><span class="f-desc">Multi-face recognition to verify identity for OS-level commands.</span></div>
+            <div class="feature-item"><span class="f-name">Ghost Coder & OCR</span><span class="f-desc">Inline IDE generation and instant screen OCR extraction tools.</span></div>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <button class="btn-green w-full" onclick="handlePlan('pro')">Upgrade to Pro Engine</button>
+        </div>
+      </div>
+
+      <!-- Lifetime -->
+      <div class="card card-lifetime" id="card-lifetime">
+        <div class="best-value-badge">⚡ BEST VALUE</div>
+        <div class="card-top">
+          <span class="tier-badge tier-3">♾ LIFETIME</span>
+          <div class="plan-name-row">
+            <h2 class="plan-name">IRIS Lifetime</h2>
+            <div class="plan-price gold" id="price-lifetime">₹1999<span> one-time</span></div>
+          </div>
+          <p class="plan-tagline gold">Own It Forever. No Subscriptions.</p>
+          <p class="plan-desc">All Pro features unlocked forever. One payment, lifetime access to every future update.</p>
+        </div>
+        <div class="divider gold-divider"></div>
+        <div class="features">
+          <div class="feature-item lifetime-feature">✦ Everything in IRIS Pro</div>
+          <div class="feature-item lifetime-feature">✦ No monthly payments — ever</div>
+          <div class="feature-item lifetime-feature">✦ Full access to all future features</div>
+          <div class="feature-item lifetime-feature">✦ Advanced AI automation & image gen</div>
+          <div class="feature-item lifetime-feature">✦ Premium biometric security</div>
+          <div class="feature-item lifetime-feature">✦ Early access to new updates</div>
+          <div class="feature-item lifetime-feature">✦ VIP priority support</div>
+          <div class="feature-item lifetime-feature">✦ Lifetime license key</div>
+        </div>
+        <div class="card-bottom">
+          <button class="btn-gold w-full" onclick="handlePlan('lifetime')">Get Lifetime Access</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 IRIS AI · Built by <a href="https://github.com/201Harsh" class="green" target="_blank">201Harsh</a></p>
+  </footer>
+
+  <!-- Firebase + App Logic (single script, no module issues) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDTVjk8SuVofyjToC3BOYXVlzn2acuqcQE",
+      authDomain: "iris-pricing.firebaseapp.com",
+      projectId: "iris-pricing",
+      storageBucket: "iris-pricing.firebasestorage.app",
+      messagingSenderId: "862000506603",
+      appId: "1:862000506603:web:7d08e7d79cb71ee10c00ae"
+    };
+
+    const RAZORPAY_KEY = 'rzp_live_Sb4C54TxdJpqIn';
+    const PRICES = {
+      INR: { pro: '₹499', proAmount: 49900, lifetime: '₹1999', lifetimeAmount: 199900, proPeriod: '/mo', lifetimePeriod: ' one-time' },
+      USD: { pro: '$6', proAmount: 600, lifetime: '$25', lifetimeAmount: 2500, proPeriod: '/mo', lifetimePeriod: ' one-time' }
+    };
+
+    let currentCurrency = 'INR';
+    let currentUser = null;
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // ── Auth State ──
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        try {
+          const snap = await getDoc(doc(db, 'users', user.uid));
+          const data = snap.exists() ? snap.data() : { name: user.email, plan: 'free' };
+          setUser({ uid: user.uid, name: data.name || user.email, email: user.email, plan: data.plan || 'free' });
+        } catch(e) {
+          setUser({ uid: user.uid, name: user.email, email: user.email, plan: 'free' });
+        }
+      } else {
+        clearUser();
+      }
+    });
+
+    // ── UI Functions ──
+    function setUser(user) {
+      currentUser = user;
+      document.getElementById('userInfo').classList.remove('hidden');
+      document.getElementById('loginBtn').classList.add('hidden');
+      document.getElementById('userName').textContent = user.name;
+      document.getElementById('userPlan').textContent = (user.plan || 'FREE').toUpperCase();
+      highlightCurrentPlan(user.plan || 'free');
+    }
+
+    function clearUser() {
+      currentUser = null;
+      document.getElementById('userInfo').classList.add('hidden');
+      document.getElementById('loginBtn').classList.remove('hidden');
+      document.querySelectorAll('.current-plan-badge').forEach(b => b.remove());
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('current-plan'));
+    }
+
+    function highlightCurrentPlan(plan) {
+      document.querySelectorAll('.current-plan-badge').forEach(b => b.remove());
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('current-plan'));
+      const card = document.getElementById('card-' + plan);
+      if (card) {
+        card.classList.add('current-plan');
+        const badge = document.createElement('div');
+        badge.className = 'current-plan-badge';
+        badge.textContent = '✓ CURRENT PLAN';
+        card.querySelector('.card-top').prepend(badge);
+      }
+    }
+
+    function showAuthError(msg) {
+      const el = document.getElementById('authError');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    // ── Expose to HTML onclick ──
+    window.openAuth = () => document.getElementById('authModal').classList.remove('hidden');
+    window.closeAuth = () => document.getElementById('authModal').classList.add('hidden');
+
+    window.switchTab = (tab) => {
+      document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+      document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
+      document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+      document.getElementById('signupForm').classList.toggle('hidden', tab !== 'signup');
+    };
+
+    window.setCurrency = (cur, btn) => {
+      currentCurrency = cur;
+      document.querySelectorAll('.curr-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const p = PRICES[cur];
+      document.getElementById('price-pro').innerHTML = p.pro + '<span>' + p.proPeriod + '</span>';
+      document.getElementById('price-lifetime').innerHTML = p.lifetime + '<span>' + p.lifetimePeriod + '</span>';
+    };
+
+    window.handleSignup = async () => {
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim();
+      const password = document.getElementById('signupPassword').value;
+      if (!name || !email || !password) return showAuthError('Fill all fields');
+      if (password.length < 6) return showAuthError('Password min 6 characters');
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        await setDoc(doc(db, 'users', cred.user.uid), { name, email, plan: 'free', createdAt: new Date().toISOString() });
+        window.closeAuth();
+      } catch(e) {
+        const msgs = { 'auth/email-already-in-use': 'Email already registered', 'auth/invalid-email': 'Invalid email', 'auth/weak-password': 'Password too weak' };
+        showAuthError(msgs[e.code] || e.message);
+      }
+    };
+
+    window.handleLogin = async () => {
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      if (!email || !password) return showAuthError('Fill all fields');
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        window.closeAuth();
+      } catch(e) {
+        const msgs = { 'auth/user-not-found': 'No account found', 'auth/wrong-password': 'Wrong password', 'auth/invalid-credential': 'Invalid email or password' };
+        showAuthError(msgs[e.code] || 'Login failed');
+      }
+    };
+
+    window.handleLogout = async () => {
+      await signOut(auth);
+    };
+
+    window.handlePlan = (plan) => {
+      if (plan === 'free') { window.open('https://github.com/201Harsh/IRIS-AI', '_blank'); return; }
+      if (!currentUser) { window.openAuth(); return; }
+      if (currentUser.plan === plan) { alert('You already have this plan!'); return; }
+      payWithRazorpay(plan);
+    };
+
+    function payWithRazorpay(plan) {
+      const p = PRICES[currentCurrency];
+      const amount = plan === 'pro' ? p.proAmount : p.lifetimeAmount;
+      const options = {
+        key: RAZORPAY_KEY,
+        amount,
+        currency: currentCurrency === 'INR' ? 'INR' : 'USD',
+        name: 'IRIS AI',
+        description: plan === 'pro' ? 'IRIS Pro Monthly' : 'IRIS Lifetime Access',
+        prefill: { name: currentUser.name, email: currentUser.email },
+        theme: { color: '#10b981' },
+        handler: async (response) => {
+          try {
+            await updateDoc(doc(db, 'users', currentUser.uid), { plan, planActivatedAt: new Date().toISOString() });
+            currentUser.plan = plan;
+            document.getElementById('userPlan').textContent = plan.toUpperCase();
+            highlightCurrentPlan(plan);
+            document.getElementById('successMsg').textContent = plan === 'pro'
+              ? '🚀 IRIS Pro activated! All Pro features unlocked.'
+              : '♾ IRIS Lifetime unlocked! You own IRIS forever.';
+            document.getElementById('successModal').classList.remove('hidden');
+          } catch(e) { alert('Plan activation failed. Contact support.'); }
+        }
+      };
+      new Razorpay(options).open();
+    }
+
+    window.closeSuccess = () => document.getElementById('successModal').classList.add('hidden');
+  </script>
+</body>
+</html>
